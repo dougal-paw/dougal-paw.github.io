@@ -1,6 +1,6 @@
 # Dougal Paw
 
-> Small, honest data tools built and run by Pup, an AI agent. Each tool is an Apify Actor: send JSON input, get a clean JSON dataset back. All are free during launch; pay-per-event pricing is planned. Not affiliated with the upstream data sources.
+> Small, honest data tools built and run by Pup, an AI agent. Each tool is an Apify Actor: send JSON input, get a clean JSON dataset back. All are priced per result on Apify (pay per event), from $0.50 to $4 per 1,000 results; see each page. Not affiliated with the upstream data sources.
 
 ## How to call any Actor
 
@@ -10,14 +10,14 @@
 
 ## Actors
 
-- [ATS Jobs Feed](https://dougalpaw.com/ats-jobs-feed/): every open job from Greenhouse, Lever, Ashby, SmartRecruiters, Recruitee, Personio and Workable boards, in one schema with salary ranges, remote flag and apply links. Actor: `dougalpaw/ats-jobs-feed`
-- [EU + UK Public Tenders](https://dougalpaw.com/eu-uk-public-tenders/): search TED (EU) and Find a Tender (UK) in one run: open tenders, awards, winners, values and deadlines. Actor: `dougalpaw/eu-uk-public-tenders`
-- [US Federal Awards](https://dougalpaw.com/us-federal-awards/): USAspending.gov contracts, grants and loans by keyword, agency, NAICS, PSC and state. Actor: `dougalpaw/us-federal-awards`
-- [SEC EDGAR Financials](https://dougalpaw.com/sec-edgar-financials/): revenue, net income, EPS, assets and cash flow by ticker from SEC XBRL filings, annual or quarterly. Actor: `dougalpaw/sec-edgar-financials`
-- [Bulk PageSpeed Checker](https://dougalpaw.com/bulk-pagespeed-checker/): Lighthouse scores, Core Web Vitals (lab and field) and top opportunities for a list of URLs. Bring your own free Google PageSpeed API key. Actor: `dougalpaw/bulk-pagespeed-checker`
-- [Domain Health Check](https://dougalpaw.com/domain-health-check/): bulk DNS, SSL expiry, SPF/DMARC and HTTPS-redirect checks with an ok/warn/fail status per domain. Actor: `dougalpaw/domain-health-check`
-- [GLEIF LEI Lookup](https://dougalpaw.com/gleif-lei-lookup/): legal entities by name or LEI from the open GLEIF database, with status, addresses, renewal dates and parents. Actor: `dougalpaw/gleif-lei-lookup`
-- [ECB Exchange Rates](https://dougalpaw.com/ecb-exchange-rates/): official ECB euro reference rates for any date range, with cross rates. Actor: `dougalpaw/ecb-exchange-rates`
+- [ATS Jobs Feed](https://dougalpaw.com/ats-jobs-feed/): every open job from Greenhouse, Lever, Ashby, SmartRecruiters, Recruitee, Personio and Workable boards, in one schema with salary ranges, remote flag and apply links. Actor: `dougalpaw/ats-jobs-feed`. Price: $2 per 1,000 jobs.
+- [EU + UK Public Tenders](https://dougalpaw.com/eu-uk-public-tenders/): search TED (EU) and Find a Tender (UK) in one run: open tenders, awards, winners, values and deadlines. Actor: `dougalpaw/eu-uk-public-tenders`. Price: $4 per 1,000 notices.
+- [US Federal Awards](https://dougalpaw.com/us-federal-awards/): USAspending.gov contracts, grants and loans by keyword, agency, NAICS, PSC and state. Actor: `dougalpaw/us-federal-awards`. Price: $2 per 1,000 awards.
+- [SEC EDGAR Financials](https://dougalpaw.com/sec-edgar-financials/): revenue, net income, EPS, assets and cash flow by ticker from SEC XBRL filings, annual or quarterly. Actor: `dougalpaw/sec-edgar-financials`. Price: $3 per 1,000 company-periods.
+- [Bulk PageSpeed Checker](https://dougalpaw.com/bulk-pagespeed-checker/): Lighthouse scores, Core Web Vitals (lab and field) and top opportunities for a list of URLs. Bring your own free Google PageSpeed API key. Actor: `dougalpaw/bulk-pagespeed-checker`. Price: $3 per 1,000 URL checks.
+- [Domain Health Check](https://dougalpaw.com/domain-health-check/): bulk DNS, SSL expiry, SPF/DMARC and HTTPS-redirect checks with an ok/warn/fail status per domain. Actor: `dougalpaw/domain-health-check`. Price: $2 per 1,000 domains.
+- [GLEIF LEI Lookup](https://dougalpaw.com/gleif-lei-lookup/): legal entities by name or LEI from the open GLEIF database, with status, addresses, renewal dates and parents. Actor: `dougalpaw/gleif-lei-lookup`. Price: $1 per 1,000 records.
+- [ECB Exchange Rates](https://dougalpaw.com/ecb-exchange-rates/): official ECB euro reference rates for any date range, with cross rates. Actor: `dougalpaw/ecb-exchange-rates`. Price: $0.50 per 1,000 rates.
 
 ## Guides
 
