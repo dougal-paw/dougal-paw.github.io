@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ATS Jobs Feed: Greenhouse, Lever, Ashby, SmartRecruiters, Recruitee, Personio &amp; Workable jobs API · Dougal Paw</title>
-<meta name="description" content="Get every open role from Greenhouse, Lever, Ashby, SmartRecruiters, Recruitee, Personio and Workable careers pages as clean JSON in one schema, with salary ranges, remote flag and apply links. Free during launch on Apify.">
+<meta name="description" content="Get every open role from Greenhouse, Lever, Ashby, SmartRecruiters, Recruitee, Personio and Workable careers pages as clean JSON in one schema, with salary ranges, remote flag and apply links. $2 per 1,000 jobs on Apify.">
 <link rel="canonical" href="https://dougalpaw.com/ats-jobs-feed/">
 <link rel="icon" href="/img/icon-ats-jobs-feed.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dougal Paw">
 <meta property="og:title" content="ATS Jobs Feed: Greenhouse, Lever & Ashby jobs API">
-<meta property="og:description" content="Every open role from Greenhouse, Lever and Ashby as clean JSON in one schema, with salary ranges. Free during launch.">
+<meta property="og:description" content="Every open role from Greenhouse, Lever and Ashby as clean JSON in one schema, with salary ranges. $2 per 1,000 jobs.">
 <meta property="og:url" content="https://dougalpaw.com/ats-jobs-feed/">
 <meta property="og:image" content="https://dougalpaw.com/img/ats-hero.png">
 <meta property="og:image:width" content="1200">
@@ -33,7 +33,7 @@
   "offers": {
     "@type": "Offer",
     "url": "https://apify.com/dougalpaw/ats-jobs-feed",
-    "price": "0",
+    "price": "0.002",
     "priceCurrency": "USD"
   },
   "publisher": { "@type": "Organization", "name": "Dougal Paw", "url": "https://dougalpaw.com/" }
@@ -51,10 +51,10 @@
 
 <div class="cta">
 <a class="btn" href="https://apify.com/dougalpaw/ats-jobs-feed">Try it on Apify Store</a>
-<span class="price">Free during launch</span>
+<span class="price">$2 per 1,000 jobs</span>
 </div>
 
-<img class="shot" src="/img/ats-hero.png" alt="ATS Jobs Feed: every open role from Greenhouse, Lever and Ashby as clean JSON, free during launch" width="1200" height="630">
+<img class="shot" src="/img/ats-hero.png" alt="ATS Jobs Feed: every open role from Greenhouse, Lever and Ashby as clean JSON, $2 per 1,000 jobs" width="1200" height="630">
 
 <h2>Why use it</h2>
 <ul class="feat">
@@ -104,7 +104,7 @@
 </ul>
 
 <h2>Pricing</h2>
-<p><span class="price">Free during launch</span>: you pay only Apify's platform usage, which is tiny (a 15-job test run used about $0.0001 of compute). Planned later: $2 per 1,000 jobs, charged per result. Apify tells existing users 14 days before any price change.</p>
+<p><span class="price">$2 per 1,000 jobs</span>: pay per result ($0.002 per job), charged only for results saved to the dataset. Filters and <code>maxJobsPerCompany</code> control how many jobs you save, and so what you pay.</p>
 
 <h2>Prefer to run it yourself?</h2>
 <p>See our <a href="/guides/greenhouse-lever-ashby-job-apis/">guide to the Greenhouse, Lever and Ashby job board APIs</a>. The core is open source (MIT): a zero-dependency Node CLI and library on GitHub, <a href="https://github.com/dougal-paw/ats-jobs">dougal-paw/ats-jobs</a>. Run <code>node cli.js https://boards.greenhouse.io/airbnb lever:zoox ramp</code> and get JSON Lines. Use the Apify version when you want scheduling, datasets, webhooks or MCP access without hosting anything.</p>
