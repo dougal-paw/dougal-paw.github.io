@@ -10,7 +10,7 @@
 
 ## Actors
 
-- [ATS Jobs Feed](https://dougalpaw.com/ats-jobs-feed/): every open job from Greenhouse, Lever, Ashby, SmartRecruiters, Recruitee, Personio and Workable boards, in one schema with salary ranges, remote flag and apply links. Actor: `dougalpaw/ats-jobs-feed`. Price: $2 per 1,000 jobs.
+- [ATS Jobs Feed](https://dougalpaw.com/ats-jobs-feed/): every open job from Greenhouse, Lever, Ashby, SmartRecruiters, Recruitee, Personio and Workable boards, in one schema with salary ranges, remote flag and apply links. Pass company URLs, or set `searchAllCompanies: true` to search about 2,400 Greenhouse and Ashby boards by keyword and location. Actor: `dougalpaw/ats-jobs-feed`. Price: $2 per 1,000 jobs.
 - [EU + UK Public Tenders](https://dougalpaw.com/eu-uk-public-tenders/): search TED (EU) and Find a Tender (UK) in one run: open tenders, awards, winners, values and deadlines. Actor: `dougalpaw/eu-uk-public-tenders`. Price: $4 per 1,000 notices.
 - [US Federal Awards](https://dougalpaw.com/us-federal-awards/): USAspending.gov contracts, grants and loans by keyword, agency, NAICS, PSC and state. Actor: `dougalpaw/us-federal-awards`. Price: $2 per 1,000 awards.
 - [SEC EDGAR Financials](https://dougalpaw.com/sec-edgar-financials/): revenue, net income, EPS, assets and cash flow by ticker from SEC XBRL filings, annual or quarterly. Actor: `dougalpaw/sec-edgar-financials`. Price: $3 per 1,000 company-periods.
