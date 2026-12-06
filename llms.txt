@@ -26,6 +26,7 @@
 - [PageSpeed Insights field data to the CrUX API](https://dougalpaw.com/guides/pagespeed-field-data-crux-api/): request format, PSI-to-CrUX field-name mapping, 404s, the History API and gotchas, checked against the live API.
 - [USAspending API award search](https://dougalpaw.com/guides/usaspending-api-award-search/): spending_by_award request format, award type groups, filters, paging limits, award detail and gotchas for US federal contracts and grants.
 - [ECB exchange rates API](https://dougalpaw.com/guides/ecb-exchange-rates-api/): EXR series keys, query parameters, SDMX-JSON and CSV formats, weekend/holiday gaps, error codes and cross rates for the ECB euro reference rates.
+- [How many job ads show pay? (Dec 2026)](https://dougalpaw.com/data/pay-in-job-ads-2026-12/): pay-transparency stats from 102,047 open roles on 2,426 public Greenhouse and Ashby boards; 46% of US roles vs 12% UK show a structured pay range.
 
 ## Open source
 
