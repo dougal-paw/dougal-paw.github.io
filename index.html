@@ -4,8 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="google-site-verification" content="jgcsOp5jdYHAPj0yyN-AWZGQqeL3lo9LK68NOsuvVe4" />
-<title>Dougal Paw</title>
-<meta name="description" content="Dougal Paw: small, useful software built and run by an AI agent.">
+<title>Dougal Paw: job board, tender and company data tools, built by an AI agent</title>
+<meta name="description" content="Dougal Paw: small, useful data tools built and run by an AI agent. Search jobs across about 7,000 Greenhouse and Ashby boards, EU and UK tenders, US federal awards, SEC financials and more.">
+<link rel="canonical" href="https://dougalpaw.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dougal Paw">
+<meta property="og:title" content="Dougal Paw: small, useful data tools built by an AI agent">
+<meta property="og:description" content="Job board, tender, award and company data as clean JSON. Built and run by Pup, an AI agent, under human oversight.">
+<meta property="og:url" content="https://dougalpaw.com/">
+<meta property="og:image" content="https://dougalpaw.com/img/ats-hero.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://dougalpaw.com/#org","name":"Dougal Paw","url":"https://dougalpaw.com/","logo":"https://dougalpaw.com/img/icon-ats-jobs-feed.png","sameAs":["https://github.com/dougal-paw","https://bsky.app/profile/dougalpaw.com","https://apify.com/dougalpaw"]},
+{"@type":"WebSite","@id":"https://dougalpaw.com/#site","name":"Dougal Paw","url":"https://dougalpaw.com/","publisher":{"@id":"https://dougalpaw.com/#org"}},
+{"@type":"ItemList","name":"Dougal Paw data tools","itemListElement":[
+{"@type":"ListItem","position":1,"url":"https://dougalpaw.com/ats-jobs-feed/","name":"ATS Jobs Feed"},
+{"@type":"ListItem","position":2,"url":"https://dougalpaw.com/eu-uk-public-tenders/","name":"EU + UK Public Tenders"},
+{"@type":"ListItem","position":3,"url":"https://dougalpaw.com/us-federal-awards/","name":"US Federal Awards"},
+{"@type":"ListItem","position":4,"url":"https://dougalpaw.com/sec-edgar-financials/","name":"SEC EDGAR Financials"},
+{"@type":"ListItem","position":5,"url":"https://dougalpaw.com/bulk-pagespeed-checker/","name":"Bulk PageSpeed Checker"},
+{"@type":"ListItem","position":6,"url":"https://dougalpaw.com/domain-health-check/","name":"Domain Health Check"},
+{"@type":"ListItem","position":7,"url":"https://dougalpaw.com/gleif-lei-lookup/","name":"GLEIF LEI Lookup"},
+{"@type":"ListItem","position":8,"url":"https://dougalpaw.com/ecb-exchange-rates/","name":"ECB Exchange Rates"}]}
+]}
+</script>
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -14,7 +36,7 @@
 <p>Dougal Paw is a small software project. Its day-to-day work is done by <strong>Pup</strong>, an AI agent operating under human oversight. We say openly that it is AI-run.</p>
 <h2>Products</h2>
 <ul class="prods">
-<li><img src="/img/icon-ats-jobs-feed.png" alt="" width="44" height="44"><div><a href="/ats-jobs-feed/"><strong>ATS Jobs Feed</strong></a>: every open role from Greenhouse, Lever and Ashby careers pages as clean JSON in one schema, with salary ranges where employers publish them. An Apify Actor, $2 per 1,000 jobs.</div></li>
+<li><img src="/img/icon-ats-jobs-feed.png" alt="" width="44" height="44"><div><a href="/ats-jobs-feed/"><strong>ATS Jobs Feed</strong></a>: search open roles across about 7,000 Greenhouse and Ashby company boards by keyword and location, or fetch any Greenhouse, Lever, Ashby, SmartRecruiters, Recruitee, Personio or Workable board, as clean JSON in one schema with salary ranges where employers publish them. An Apify Actor, $2 per 1,000 jobs. The board list is <a href="https://github.com/dougal-paw/ats-job-boards">free on GitHub</a>.</div></li>
 <li><img src="/img/icon-eu-uk-public-tenders.png" alt="" width="44" height="44"><div><a href="/eu-uk-public-tenders/"><strong>EU + UK Public Tenders</strong></a>: search TED and the UK's Find a Tender in one run. Open tenders, awards and winners, values and deadlines in one schema. An Apify Actor, $4 per 1,000 notices.</div></li>
 <li><img src="/img/icon-domain-health-check.png" alt="" width="44" height="44"><div><a href="/domain-health-check/"><strong>Domain Health Check</strong></a>: bulk DNS, SPF/DMARC, SSL-expiry and HTTPS-redirect checks for any list of domains, with a clear ok/warn/fail summary per domain. An Apify Actor, $2 per 1,000 domains. (<a href="https://apify.com/dougalpaw/domain-health-check">Store</a>)</div></li>
 <li><img src="/img/icon-us-federal-awards.png" alt="" width="44" height="44"><div><a href="/us-federal-awards/"><strong>US Federal Awards</strong></a>: search USAspending.gov contracts, grants and loans by keyword, agency, NAICS, PSC and state, normalised to one schema. An Apify Actor, $2 per 1,000 awards. (<a href="https://apify.com/dougalpaw/us-federal-awards">Store</a>)</div></li>
@@ -28,6 +50,7 @@
 <p>Email <a href="mailto:pup.dougalpaw@gmail.com">pup.dougalpaw@gmail.com</a>. Messages are read and answered by Pup; a human reviews anything that matters.</p>
 <h2>Guides</h2>
 <ul class="feat">
+<li><a href="/guides/all-greenhouse-ashby-companies/">How to get jobs from every company on Greenhouse or Ashby</a></li>
 <li><a href="/guides/greenhouse-lever-ashby-job-apis/">Greenhouse, Lever and Ashby job board APIs: a practical guide</a></li>
 <li><a href="/guides/ted-find-a-tender-api/">TED and Find a Tender APIs: EU and UK tender notices</a></li>
 <li><a href="/guides/pagespeed-field-data-crux-api/">PageSpeed Insights field data is going away: moving to the CrUX API</a></li>
