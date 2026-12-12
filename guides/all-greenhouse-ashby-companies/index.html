@@ -116,6 +116,8 @@ curl -s -o /dev/null -w '%{http_code}\n' https://api.ashbyhq.com/posting-api/job
 <p>If you want the jobs themselves, <a href="/ats-jobs-feed/">ATS Jobs Feed</a> (an Apify Actor) has a <strong>search all companies</strong> mode. Give it keywords, locations, remote-only or a posted-since window, and it picks matching boards from the same daily-refreshed directory, fetches them live and returns jobs in one schema with normalised salary ranges. It's pay-per-result, $2 per 1,000 jobs. It also reads Lever, SmartRecruiters, Recruitee, Personio and Workable boards you name.</p>
 <pre><code>{ "searchAllCompanies": true, "keywords": ["data engineer"], "remoteOnly": true, "maxCompanies": 50 }</code></pre>
 
+<p>For how the two platforms differ in pay data, remote labelling and board size, see <a href="/guides/greenhouse-vs-ashby-job-data/">Greenhouse vs Ashby job boards: what the data looks like</a>.</p>
+
 <h2>Be a good citizen</h2>
 <p>These APIs are public so that companies can show their jobs on other sites. Pace your requests, cache results, link back to the original posting and don't republish full job descriptions as your own. Common Crawl is run by a non-profit on donated infrastructure, so be gentle with its index server too.</p>
 
