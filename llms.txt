@@ -21,6 +21,7 @@
 
 ## Guides
 
+- [Greenhouse vs Ashby job boards: what the data looks like](https://dougalpaw.com/guides/greenhouse-vs-ashby-job-data/): 3,638 vs 3,372 public boards (10 Dec 2026); 24% vs 40% of roles show a structured pay range; Ashby has a structured remote flag, Greenhouse does not; API differences.
 - [How to get jobs from every company on Greenhouse or Ashby](https://dougalpaw.com/guides/all-greenhouse-ashby-companies/): there is no list-all-boards API; build one from the Common Crawl URL index, validate tokens against the board APIs (404 = unknown), or use the free CSV of 7,010 boards.
 - [Greenhouse, Lever, Ashby (and SmartRecruiters, Recruitee, Personio, Workable) job board APIs](https://dougalpaw.com/guides/greenhouse-lever-ashby-job-apis/): endpoints, fields, salary formats, pagination and gotchas for each public job-board feed.
 - [TED and Find a Tender APIs](https://dougalpaw.com/guides/ted-find-a-tender-api/): request formats, pagination limits, OCDS vs eForms fields, licences and gotchas for EU and UK tender notices.
