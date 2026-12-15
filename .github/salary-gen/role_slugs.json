@@ -1,0 +1,23 @@
+{
+ "Engineering manager": "engineering-manager",
+ "Machine learning / AI engineer": "machine-learning-ai-engineer",
+ "Software engineer": "software-engineer",
+ "Security engineer": "security-engineer",
+ "Backend engineer": "backend-engineer",
+ "Legal / compliance": "legal-compliance",
+ "Data scientist": "data-scientist",
+ "Product designer": "product-designer",
+ "Product manager": "product-manager",
+ "Data engineer": "data-engineer",
+ "DevOps / SRE / infrastructure": "devops-sre",
+ "Solutions / sales engineer": "solutions-sales-engineer",
+ "Hardware / embedded engineer": "hardware-embedded-engineer",
+ "Account executive": "account-executive",
+ "Marketing": "marketing",
+ "Recruiter / talent": "recruiter-talent",
+ "Finance / accounting": "finance-accounting",
+ "Operations": "operations",
+ "Account / customer success manager": "account-customer-success-manager",
+ "Customer support": "customer-support",
+ "Sales development (SDR/BDR)": "sales-development-rep"
+}

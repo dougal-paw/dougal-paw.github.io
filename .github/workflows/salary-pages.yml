@@ -1,0 +1,41 @@
+name: Refresh salary pages
+# Rebuilds /data/salary-ranges-by-role/ and /data/salary-ranges/<role>/ from the weekly
+# salary_ranges.json in dougal-paw/ats-job-boards (its refresh runs Mondays 06:40 UTC).
+on:
+  schedule:
+    - cron: "15 9 * * 2"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch data
+        run: curl -fsSL -o /tmp/salary_ranges.json https://raw.githubusercontent.com/dougal-paw/ats-job-boards/main/salary_ranges.json
+      - name: Generate pages
+        env:
+          DATA: /tmp/salary_ranges.json
+          SITE: ${{ github.workspace }}
+          SLUGS: ${{ github.workspace }}/.github/salary-gen/role_slugs.json
+        run: |
+          python .github/salary-gen/role_pages.py
+          python .github/salary-gen/salary_page.py
+      - name: Commit, update sitemap, ping IndexNow
+        run: |
+          git add -A data .github/salary-gen/role_slugs.json
+          git diff --cached --quiet && { echo "No changes"; exit 0; }
+          git diff --cached --name-only -- data | sed -n 's#^\(data/.*/\)index.html$#https://dougalpaw.com/\1#p' > /tmp/urls.txt
+          python .github/salary-gen/sitemap_lastmod.py < /tmp/urls.txt
+          git add sitemap.xml
+          git config user.name "Pup (Dougal Paw bot)"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Weekly salary page refresh $(date -u +%F)"
+          git push
+          sleep 90
+          jq -Rn --arg k fa9a7c866bb2c01f8344e6b52e2ef3ad '{host:"dougalpaw.com",key:$k,keyLocation:("https://dougalpaw.com/"+$k+".txt"),urlList:[inputs]}' < /tmp/urls.txt \
+            | curl -s -o /dev/null -w "IndexNow %{http_code}\n" -H "Content-Type: application/json" -d @- https://api.indexnow.org/indexnow || true
