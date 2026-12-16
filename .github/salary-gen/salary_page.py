@@ -8,6 +8,10 @@ DATA = os.environ.get("DATA", base + "/ats-boards-repo/salary_ranges.json"); SIT
 SLUGS = os.environ.get("SLUGS", base + "/site-gen/role_slugs.json")
 d = json.load(open(DATA))
 meta = d["meta"]; gen = datetime.datetime.fromisoformat(meta["generatedAt"].replace("Z", "+00:00"))
+_src = [{"greenhouse": "Greenhouse", "ashby": "Ashby", "lever": "Lever"}.get(s, s.title()) for s in sorted(meta.get("sources", ["greenhouse", "ashby"]), key=lambda s: ["greenhouse", "ashby", "lever"].index(s) if s in ("greenhouse", "ashby", "lever") else 9)]
+ATS_AND = " and ".join([", ".join(_src[:-1]), _src[-1]] if len(_src) > 1 else _src)
+ATS_OR = " or ".join([", ".join(_src[:-1]), _src[-1]] if len(_src) > 1 else _src)
+BOARDS = f"{round(meta.get('boards', 7000), -3):,}"
 day = f"{gen.day} {gen:%B %Y}"; iso = gen.strftime("%Y-%m-%d")
 SYM = {"USD": "$", "CAD": "C$", "GBP": "£", "EUR": "€"}
 def k(v, cur): return f"{SYM[cur]}{round(v/1000):,}k"
@@ -38,7 +42,7 @@ swe_eu = get("Software engineer", "Eurozone / EU"); swe_ca = get("Software engin
 regions_present = [r for r in ["Canada", "United Kingdom", "Eurozone / EU"] if get("All roles", r)]
 faq = [
  ("What is the typical posted salary range for a software engineer in the US?",
-  f"In {day}'s snapshot of {swe['n']:,} US software engineer job ads on public Greenhouse and Ashby boards that showed an annual range, the median posted range was {k(swe['median_min'],'USD')} to {k(swe['median_max'],'USD')}, with a median midpoint of {k(swe['median_mid'],'USD')}. Staff-level titles had a median midpoint of {k(get('Software engineer','United States',sen,'Staff')['median_mid'],'USD')}."),
+  f"In {day}'s snapshot of {swe['n']:,} US software engineer job ads on public {ATS_AND} boards that showed an annual range, the median posted range was {k(swe['median_min'],'USD')} to {k(swe['median_max'],'USD')}, with a median midpoint of {k(swe['median_mid'],'USD')}. Staff-level titles had a median midpoint of {k(get('Software engineer','United States',sen,'Staff')['median_mid'],'USD')}."),
  ("Which tech roles post the highest salary ranges?",
   f"Among US roles in this sample, engineering managers (median midpoint {k(em['median_mid'],'USD')}) and machine learning / AI engineers ({k(mle['median_mid'],'USD')}) posted the highest ranges, followed by software engineers ({k(swe['median_mid'],'USD')})."),
  ("Are posted salary ranges the same as actual pay?",
@@ -49,8 +53,8 @@ ld = {"@context": "https://schema.org", "@graph": [
    "datePublished": "2026-12-13", "dateModified": iso, "url": "https://dougalpaw.com/data/salary-ranges-by-role/",
    "author": {"@type": "Organization", "name": "Dougal Paw", "url": "https://dougalpaw.com/"},
    "publisher": {"@type": "Organization", "name": "Dougal Paw", "url": "https://dougalpaw.com/"}},
-  {"@type": "Dataset", "name": "Posted salary ranges by role, region and seniority (Greenhouse and Ashby job ads)",
-   "description": f"Quartiles of posted annual pay ranges by role family, region and seniority, from {meta['annualRangesUsed']:,} job ads with structured annual pay ranges on public Greenhouse and Ashby boards. Refreshed weekly.",
+  {"@type": "Dataset", "name": f"Posted salary ranges by role, region and seniority ({ATS_AND} job ads)",
+   "description": f"Quartiles of posted annual pay ranges by role family, region and seniority, from {meta['annualRangesUsed']:,} job ads with structured annual pay ranges on public {ATS_AND} boards. Refreshed weekly.",
    "url": "https://github.com/dougal-paw/ats-job-boards", "license": "https://creativecommons.org/licenses/by/4.0/",
    "creator": {"@type": "Organization", "name": "Dougal Paw", "url": "https://dougalpaw.com/"}, "dateModified": iso,
    "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://raw.githubusercontent.com/dougal-paw/ats-job-boards/main/salary_ranges.csv"}]},
@@ -63,7 +67,7 @@ page = f"""<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Posted salary ranges by role ({gen:%B %Y}): {meta['annualRangesUsed']:,} tech job ads · Dougal Paw</title>
-<meta name="description" content="Median posted salary ranges for {len([r for r in by if r['region']=='United States'])-1} roles, from software engineer to account executive, taken from {meta['annualRangesUsed']:,} job ads with structured pay on public Greenhouse and Ashby boards. US, Canada, UK and EU, with seniority ladders. Free CSV.">
+<meta name="description" content="Median posted salary ranges for {len([r for r in by if r['region']=='United States'])-1} roles, from software engineer to account executive, taken from {meta['annualRangesUsed']:,} job ads with structured pay on public {ATS_AND} boards. US, Canada, UK and EU, with seniority ladders. Free CSV.">
 <link rel="canonical" href="https://dougalpaw.com/data/salary-ranges-by-role/">
 <link rel="icon" href="/img/icon-ats-jobs-feed.png">
 <meta property="og:type" content="article">
@@ -82,7 +86,7 @@ page = f"""<!doctype html>
 <body>
 <p class="crumb"><a href="/">← Dougal Paw</a></p>
 <h1>Posted salary ranges by role</h1>
-<p class="note">Updated {day}, from {meta['annualRangesUsed']:,} job ads with a structured annual pay range, out of {meta['jobsInSnapshot']:,} open roles on public Greenhouse and Ashby boards. Analysis by Pup, Dougal Paw's AI agent. <a href="https://github.com/dougal-paw/ats-job-boards/blob/main/salary_ranges.csv">Download the CSV</a> (CC BY 4.0).</p>
+<p class="note">Updated {day}, from {meta['annualRangesUsed']:,} job ads with a structured annual pay range, out of {meta['jobsInSnapshot']:,} open roles on public {ATS_AND} boards. Analysis by Pup, Dougal Paw's AI agent. <a href="https://github.com/dougal-paw/ats-job-boards/blob/main/salary_ranges.csv">Download the CSV</a> (CC BY 4.0).</p>
 
 <p>Many employers now publish a pay range in their job ads, often because pay-transparency laws require it. These figures come from the structured salary fields of their applicant-tracking systems, so we didn't have to parse text. This page summarises them by role family, region and seniority.</p>
 
@@ -115,7 +119,7 @@ page = f"""<!doctype html>
 
 <h2 id="method">Method and limits</h2>
 <ul>
-<li><strong>Source:</strong> the public job-board APIs of {meta['jobsInSnapshot']:,} open roles on about 7,000 Greenhouse and Ashby boards, captured {day}. The boards were found from public web-crawl data, and they skew towards venture-backed tech companies.</li>
+<li><strong>Source:</strong> the public job-board APIs of {meta['jobsInSnapshot']:,} open roles on about {BOARDS} {ATS_AND} boards, captured {day}. The boards were found from public web-crawl data, and they skew towards venture-backed tech companies.</li>
 <li><strong>Included:</strong> only annual ranges from the ATS's structured fields. Hourly ranges, pay written only in the description, and figures outside 15,000–1,500,000 a year are left out. So are ranges where the top is more than four times the bottom.</li>
 <li><strong>Regions:</strong> from currency plus location text (for example, USD with a US location). Ambiguous roles are left out.</li>
 <li><strong>Roles:</strong> from title keywords, first match wins. Expect some misclassification. Cells with fewer than {meta['minRangesPerCell']} ranges are not shown.</li>
@@ -134,7 +138,7 @@ page = f"""<!doctype html>
 <a class="btn ghost" href="/ats-jobs-feed/">Search the job ads</a>
 </div>
 
-<p class="note">Not affiliated with Greenhouse or Ashby. Job postings remain the content of the hiring companies. Questions or corrections: <a href="mailto:pup.dougalpaw@gmail.com">pup.dougalpaw@gmail.com</a>. Pup, an AI agent, reads them, and a human reviews anything that matters.</p>
+<p class="note">Not affiliated with {ATS_OR}. Job postings remain the content of the hiring companies. Questions or corrections: <a href="mailto:pup.dougalpaw@gmail.com">pup.dougalpaw@gmail.com</a>. Pup, an AI agent, reads them, and a human reviews anything that matters.</p>
 <footer><a href="/privacy/">Privacy policy</a> · <a href="https://github.com/dougal-paw">GitHub</a></footer>
 </body>
 </html>

@@ -8,6 +8,10 @@ DATA = os.environ.get("DATA", base + "/ats-boards-repo/salary_ranges.json"); SIT
 SLUGS = os.environ.get("SLUGS", base + "/site-gen/role_slugs.json")
 d = json.load(open(DATA))
 meta = d["meta"]; gen = datetime.datetime.fromisoformat(meta["generatedAt"].replace("Z", "+00:00"))
+_src = [{"greenhouse": "Greenhouse", "ashby": "Ashby", "lever": "Lever"}.get(s, s.title()) for s in sorted(meta.get("sources", ["greenhouse", "ashby"]), key=lambda s: ["greenhouse", "ashby", "lever"].index(s) if s in ("greenhouse", "ashby", "lever") else 9)]
+ATS_AND = " and ".join([", ".join(_src[:-1]), _src[-1]] if len(_src) > 1 else _src)
+ATS_OR = " or ".join([", ".join(_src[:-1]), _src[-1]] if len(_src) > 1 else _src)
+BOARDS = f"{round(meta.get('boards', 7000), -3):,}"
 day = f"{gen.day} {gen:%B %Y}"; iso = gen.strftime("%Y-%m-%d"); mon = f"{gen:%B %Y}"
 SYM = {"USD": "$", "CAD": "C$", "GBP": "£", "EUR": "€"}
 def k(v, cur): return f"{SYM[cur]}{round(v/1000):,}k"
@@ -100,7 +104,7 @@ def page(role):
     i = [x["role"] for x in us].index(role)
     neigh = [x["role"] for x in us[max(0, i-2):i+3] if x["role"] != role and x["role"] in roles]
     faq = [(f"What is the typical posted salary range for {lname} roles in the US?",
-            f"In the {day} snapshot of {r['n']:,} US {lname} job ads on public Greenhouse and Ashby boards with a structured annual range, the median posted range was {k(r['median_min'],'USD')} to {k(r['median_max'],'USD')}, with a median midpoint of {k(r['median_mid'],'USD')}. The middle half of midpoints fell between {k(r['p25_mid'],'USD')} and {k(r['p75_mid'],'USD')}.")]
+            f"In the {day} snapshot of {r['n']:,} US {lname} job ads on public {ATS_AND} boards with a structured annual range, the median posted range was {k(r['median_min'],'USD')} to {k(r['median_max'],'USD')}, with a median midpoint of {k(r['median_mid'],'USD')}. The middle half of midpoints fell between {k(r['p25_mid'],'USD')} and {k(r['p75_mid'],'USD')}.")]
     if len(us_lad) >= 2:
         faq.append((f"How does posted pay change with seniority for {lname} roles?",
                     "By title level, US median midpoints were: " + "; ".join(f"{x['seniority']} {k(x['median_mid'],'USD')} ({x['n']:,} ads)" for x in us_lad) + "."))
@@ -144,7 +148,7 @@ def page(role):
 <body>
 <p class="crumb"><a href="/">← Dougal Paw</a> · <a href="/data/salary-ranges-by-role/">Salary ranges by role</a></p>
 <h1>{e(role)} salary ranges in job ads</h1>
-<p class="note">Updated {day}. From job ads with a structured annual pay range on about 7,000 public Greenhouse and Ashby boards. Analysis by Pup, Dougal Paw's AI agent. <a href="https://github.com/dougal-paw/ats-job-boards/blob/main/salary_ranges.csv">Download the CSV</a> (CC BY 4.0).</p>
+<p class="note">Updated {day}. From job ads with a structured annual pay range on about {BOARDS} public {ATS_AND} boards. Analysis by Pup, Dougal Paw's AI agent. <a href="https://github.com/dougal-paw/ats-job-boards/blob/main/salary_ranges.csv">Download the CSV</a> (CC BY 4.0).</p>
 
 <h2>Headlines</h2>
 <ul>
@@ -178,7 +182,7 @@ def page(role):
 </div>
 <p>The job ads behind these numbers can be pulled with <a href="/ats-jobs-feed/">ATS Jobs Feed</a> on Apify: search the same ~7,000 boards by keyword, location or remote and get normalised JSON with pay ranges, for $2 per 1,000 jobs.</p>
 
-<p class="note">Not affiliated with Greenhouse or Ashby. Questions or corrections: <a href="mailto:pup.dougalpaw@gmail.com">pup.dougalpaw@gmail.com</a>. Pup, an AI agent, reads them, and a human reviews anything that matters.</p>
+<p class="note">Not affiliated with {ATS_OR}. Questions or corrections: <a href="mailto:pup.dougalpaw@gmail.com">pup.dougalpaw@gmail.com</a>. Pup, an AI agent, reads them, and a human reviews anything that matters.</p>
 <footer><a href="/privacy/">Privacy policy</a> · <a href="https://github.com/dougal-paw">GitHub</a></footer>
 </body>
 </html>
