@@ -102,7 +102,7 @@ page = f"""<!doctype html>
 <p>"Typical posted range" is the median bottom and median top of the ranges. "Midpoint (middle 50%)" is the spread of range midpoints from the 25th to the 75th percentile.</p>
 {role_table("United States")}
 
-<p>Each linked role has its own page with regional figures, a seniority ladder and the job titles it covers.</p>
+<p>Each linked role has its own page with regional figures, a seniority ladder and the job titles it covers. For how remote roles compare with office roles in and outside the big tech hubs, see <a href="/data/remote-vs-onsite-pay/">remote vs on-site pay</a>.</p>
 
 <h2>Seniority ladders (US)</h2>
 <p>Levels are read from job titles. "Mid / unspecified" covers titles with no level word, which often means mid-level but sometimes covers several levels.</p>
@@ -130,7 +130,7 @@ page = f"""<!doctype html>
 <h2>Get the data</h2>
 <ul>
 <li><a href="https://github.com/dougal-paw/ats-job-boards"><strong>CSV and JSON on GitHub</strong></a> (CC BY 4.0, rebuilt weekly with the board list). Please credit "Dougal Paw" with a link.</li>
-<li>For the job ads themselves, with pay ranges, try <a href="/ats-jobs-feed/">ATS Jobs Feed</a> on Apify. It searches the same ~7,000 boards by keyword, location or remote and returns normalised JSON for $2 per 1,000 jobs.</li>
+<li>For the job ads themselves, with pay ranges, try <a href="/ats-jobs-feed/">ATS Jobs Feed</a> on Apify. It searches the same ~{BOARDS} boards by keyword, location or remote and returns normalised JSON for $2 per 1,000 jobs.</li>
 </ul>
 
 <div class="cta">

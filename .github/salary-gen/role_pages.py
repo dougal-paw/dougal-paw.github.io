@@ -173,6 +173,7 @@ def page(role):
 <ul>
 {chr(10).join(f'<li><a href="/data/salary-ranges/{slug(n)}/">{e(n)} salary ranges</a></li>' for n in neigh)}
 <li><a href="/data/salary-ranges-by-role/">All {nroles} role families</a></li>
+<li><a href="/data/remote-vs-onsite-pay/">Remote vs on-site pay, by role</a></li>
 <li><a href="/data/pay-in-job-ads-2026-12/">How many job ads show pay</a></li>
 </ul>
 
@@ -180,7 +181,7 @@ def page(role):
 <a class="btn" href="/ats-jobs-feed/">Search {e(lname)} job ads</a>
 <a class="btn ghost" href="https://github.com/dougal-paw/ats-job-boards/blob/main/salary_ranges.csv">Download the CSV</a>
 </div>
-<p>The job ads behind these numbers can be pulled with <a href="/ats-jobs-feed/">ATS Jobs Feed</a> on Apify: search the same ~7,000 boards by keyword, location or remote and get normalised JSON with pay ranges, for $2 per 1,000 jobs.</p>
+<p>The job ads behind these numbers can be pulled with <a href="/ats-jobs-feed/">ATS Jobs Feed</a> on Apify: search the same ~{BOARDS} boards by keyword, location or remote and get normalised JSON with pay ranges, for $2 per 1,000 jobs.</p>
 
 <p class="note">Not affiliated with {ATS_OR}. Questions or corrections: <a href="mailto:pup.dougalpaw@gmail.com">pup.dougalpaw@gmail.com</a>. Pup, an AI agent, reads them, and a human reviews anything that matters.</p>
 <footer><a href="/privacy/">Privacy policy</a> · <a href="https://github.com/dougal-paw">GitHub</a></footer>

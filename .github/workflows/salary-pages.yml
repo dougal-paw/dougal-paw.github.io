@@ -25,6 +25,7 @@ jobs:
         run: |
           python .github/salary-gen/role_pages.py
           python .github/salary-gen/salary_page.py
+          python .github/salary-gen/remote_page.py
       - name: Commit, update sitemap, ping IndexNow
         run: |
           git add -A data .github/salary-gen/role_slugs.json
