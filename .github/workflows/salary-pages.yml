@@ -1,6 +1,6 @@
 name: Refresh salary pages
 # Rebuilds /data/salary-ranges-by-role/ and /data/salary-ranges/<role>/ from the weekly
-# salary_ranges.json in dougal-paw/ats-job-boards (its refresh runs Mondays 06:40 UTC).
+# salary_ranges.json (and /data/companies-using-*/ from boards.csv) in dougal-paw/ats-job-boards (its refresh runs Mondays 06:40 UTC).
 on:
   schedule:
     - cron: "15 9 * * 2"
@@ -16,7 +16,10 @@ jobs:
         with:
           python-version: "3.12"
       - name: Fetch data
-        run: curl -fsSL -o /tmp/salary_ranges.json https://raw.githubusercontent.com/dougal-paw/ats-job-boards/main/salary_ranges.json
+        run: |
+          for f in salary_ranges.json boards.csv stats.json; do
+            curl -fsSL -o /tmp/$f https://raw.githubusercontent.com/dougal-paw/ats-job-boards/main/$f
+          done
       - name: Generate pages
         env:
           DATA: /tmp/salary_ranges.json
@@ -26,6 +29,7 @@ jobs:
           python .github/salary-gen/role_pages.py
           python .github/salary-gen/salary_page.py
           python .github/salary-gen/remote_page.py
+          BOARDS_CSV=/tmp/boards.csv STATS=/tmp/stats.json python .github/salary-gen/ats_companies.py
       - name: Commit, update sitemap, ping IndexNow
         run: |
           git add -A data .github/salary-gen/role_slugs.json
