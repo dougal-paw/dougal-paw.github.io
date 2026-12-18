@@ -82,7 +82,7 @@ page = f"""<!doctype html>
 <meta property="og:title" content="Remote vs on-site pay in US job ads, {gen:%B %Y}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="https://dougalpaw.com/data/remote-vs-onsite-pay/">
-<meta property="og:image" content="https://dougalpaw.com/img/ats-insight.png">
+<meta property="og:image" content="https://dougalpaw.com/img/remote-pay.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/style.css">
 <style>table{{border-collapse:collapse;width:100%;font-size:.92em}}th,td{{text-align:left;padding:.3rem .5rem;border-bottom:1px solid #eee}}small{{color:#777}}</style>
@@ -105,6 +105,9 @@ page = f"""<!doctype html>
 {swe_line}
 <li>The biggest remote discount against the hubs was for <strong>{html.escape(big.lower())}</strong> ({sgn(pct(cell[(big, REM)]['median_mid'], cell[(big, HUB)]['median_mid']))}); the smallest was for <strong>{html.escape(small.lower())}</strong> ({sgn(pct(cell[(small, REM)]['median_mid'], cell[(small, HUB)]['median_mid']))}).</li>
 </ul>
+
+<p><img src="/img/remote-pay.png" width="1200" height="675" alt="Dot chart: median posted pay midpoints for remote roles sit between on-site/hybrid roles in SF, NY and Seattle (higher) and on-site/hybrid roles elsewhere in the US (lower) for most role families." style="max-width:100%;height:auto"></p>
+<p class="note">Chart snapshot from mid-December 2026; the tables below update weekly.</p>
 
 <h2>All roles</h2>
 <p>"Typical posted range" is the median bottom and median top of the ranges. "Midpoint (middle 50%)" is the spread of range midpoints from the 25th to the 75th percentile.</p>
