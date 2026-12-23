@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Generate data/companies-that-sponsor-visas/index.html from ats-job-boards visa_sponsorship.csv + visa_stats.json.
-Env: VISA_CSV, VISA_STATS, SITE. Run weekly by .github/workflows/salary-pages.yml."""
-import csv, json, datetime, html, os
+Also one page per country (data/companies-that-sponsor-visas/<country>/) from visa_by_country.csv when VISA_COUNTRY exists.
+Env: VISA_CSV, VISA_STATS, VISA_COUNTRY, SITE. Run weekly by .github/workflows/salary-pages.yml."""
+import csv, json, datetime, html, os, re
 base = os.path.dirname(os.path.abspath(__file__)) + "/.."
 VISA_CSV = os.environ.get("VISA_CSV", "/tmp/visa_sponsorship.csv")
 VISA_STATS = os.environ.get("VISA_STATS", "/tmp/visa_stats.json")
 SITE = os.environ.get("SITE", base)
+VISA_COUNTRY = os.environ.get("VISA_COUNTRY", "/tmp/visa_by_country.csv")
+MIN_COMPANIES = 4
 st = json.load(open(VISA_STATS))
 gen = datetime.datetime.fromisoformat(st["generatedAt"].replace("Z", "+00:00"))
 day = f"{gen.day} {gen:%B %Y}"; iso = gen.strftime("%Y-%m-%d"); month = f"{gen:%B %Y}"
@@ -36,6 +39,29 @@ def table(rs, col, ev):
     return "\n".join(out)
 
 url = "https://dougalpaw.com/data/companies-that-sponsor-visas/"
+bycountry = {}
+if os.path.exists(VISA_COUNTRY):
+    for r in csv.DictReader(open(VISA_COUNTRY, encoding="utf-8")):
+        r["n"] = int(r["jobs_offering_sponsorship_in_country"] or 0)
+        bycountry.setdefault(r["country"], []).append(r)
+def merge(rs):  # one company can have several boards (cobblestoneenergy, cobblestoneenergy1...)
+    out = {}
+    for r in rs:
+        k = re.sub(r"[^a-z0-9]", "", nm(r).lower())
+        if k in out: out[k]["n"] += r["n"]
+        else: out[k] = dict(r)
+    return sorted(out.values(), key=lambda r: (-r["n"], nm(r).lower()))
+bycountry = {c: merge(rs) for c, rs in bycountry.items()}
+bycountry = {c: rs for c, rs in bycountry.items() if len(rs) >= MIN_COMPANIES or (len(rs) >= 3 and sum(r["n"] for r in rs) >= 20)}
+cslug = lambda c: re.sub(r"[^a-z]+", "-", c.lower()).strip("-")
+THE = {"United States", "United Kingdom", "Netherlands", "United Arab Emirates"}
+inc = lambda c: f"the {c}" if c in THE else c
+order = sorted(bycountry, key=lambda c: (-len(bycountry[c]), c))
+country_links = " · ".join(f'<a href="/data/companies-that-sponsor-visas/{cslug(c)}/">{e(c)}</a> ({len(bycountry[c])})' for c in order)
+country_html = "" if not order else f"""
+<h2 id="by-country">By country</h2>
+<p>Companies whose job posts in a country say they sponsor visas: {country_links}.</p>
+"""
 faq = [
     ("Which companies sponsor visas?",
      f"On {day}, {len(yes) + len(mixed):,} companies had at least one open job whose description says they sponsor visas (for example \"we can sponsor your visa\"). The largest by number of such jobs were {top}. Many offers are limited to one country, so check the quoted wording and the job itself."),
@@ -90,6 +116,7 @@ doc = f"""<!doctype html>
 <li><strong>{st['jobsOffering']:,} jobs ({pct(st['jobsOffering'], J)}%)</strong> say sponsorship is offered; <strong>{st['jobsRulingOut']:,} ({pct(st['jobsRulingOut'], J)}%)</strong> say it isn't. Most job posts don't mention it at all.</li>
 <li>Companies with the most jobs offering sponsorship right now: {top}.</li>
 </ul>
+{country_html}
 <p><strong>Read the wording.</strong> Many offers are limited to one country or office ("we can sponsor visas for Germany only"). This page reports what job posts say, matched automatically; it is not legal or immigration advice, and only the employer can confirm sponsorship for a specific role.</p>
 
 <h2 id="sponsor">Companies whose job posts say they sponsor visas ({len(yes):,})</h2>
@@ -125,3 +152,71 @@ doc = f"""<!doctype html>
 os.makedirs(f"{SITE}/data/companies-that-sponsor-visas", exist_ok=True)
 open(f"{SITE}/data/companies-that-sponsor-visas/index.html", "w", encoding="utf-8").write(doc)
 print(url, len(doc), len(yes), len(mixed), len(no))
+
+for c in order:
+    rs = bycountry[c]; cu = f"{url}{cslug(c)}/"; jobs = sum(r["n"] for r in rs)
+    others = " · ".join(f'<a href="/data/companies-that-sponsor-visas/{cslug(o)}/">{e(o)}</a>' for o in order if o != c)
+    t5 = ", ".join(e(nm(r)) for r in rs[:6])
+    cfaq = [(f"Which companies sponsor visas in {inc(c)}?",
+             f"On {day}, {len(rs):,} companies had open jobs in {inc(c)} whose description says they sponsor visas, {jobs:,} jobs in all. Those with the most were {t5}. Check the quoted wording and the job itself; only the employer can confirm sponsorship for a role."),
+            (f"How is this list of visa sponsors in {inc(c)} made?",
+             f"We read the text of {J:,} open jobs on {N:,} public Greenhouse, Ashby and Lever job boards and keep jobs that explicitly say they sponsor visas. A job counts for {inc(c)} when the sponsorship sentence names it, or, if it names no country, when the job is located there.")]
+    cld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "Dataset", "name": f"Companies that sponsor visas in {inc(c)}",
+         "description": f"{len(rs):,} companies whose public job posts in {inc(c)} say they sponsor visas, with the wording. Refreshed weekly.",
+         "url": cu, "license": "https://creativecommons.org/licenses/by/4.0/", "dateModified": iso,
+         "creator": {"@type": "Organization", "name": "Dougal Paw", "url": "https://dougalpaw.com/"},
+         "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://raw.githubusercontent.com/dougal-paw/ats-job-boards/main/visa_by_country.csv"}]},
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": t}} for q, t in cfaq]}]}
+    cdesc = f"{len(rs):,} companies whose job posts in {inc(c)} say they sponsor visas ({jobs:,} open jobs), with the exact wording. Updated weekly from public job boards."
+    rows_html = ["<table><tr><th>Company</th><th>Jobs that say so</th><th>What a job post says</th></tr>"]
+    for r in rs:
+        rows_html.append(f'<tr><td><a href="{e(r["board_url"])}" rel="nofollow">{label(r)}</a> <small>{ATSN.get(r["ats"], "")}</small></td><td>{r["n"]:,}</td><td class="q">{e(r["example_offering"])}</td></tr>')
+    rows_html.append("</table>")
+    cdoc = f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Companies that sponsor visas in {e(inc(c))}: {len(rs):,} hiring now ({month}) · Dougal Paw</title>
+<meta name="description" content="{e(cdesc)}">
+<link rel="canonical" href="{cu}">
+<link rel="icon" href="/img/icon-ats-jobs-feed.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dougal Paw">
+<meta property="og:title" content="Companies that sponsor visas in {e(inc(c))} ({month})">
+<meta property="og:description" content="{e(cdesc)}">
+<meta property="og:url" content="{cu}">
+<meta property="og:image" content="https://dougalpaw.com/img/ats-insight.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css">
+<style>table{{border-collapse:collapse;width:100%;font-size:.9em}}th,td{{text-align:left;padding:.3rem .5rem;border-bottom:1px solid #eee;vertical-align:top}}td:nth-child(2),th:nth-child(2){{text-align:right;white-space:nowrap}}td.q{{color:#444;font-style:italic}}small{{color:#777}}</style>
+<script type="application/ld+json">
+{json.dumps(cld, indent=1, ensure_ascii=False)}
+</script>
+</head>
+<body>
+<p class="crumb"><a href="/">← Dougal Paw</a> · <a href="/data/companies-that-sponsor-visas/">Companies that sponsor visas (all countries)</a></p>
+<h1>Companies that sponsor visas in {e(inc(c))}</h1>
+<p class="note">Updated {day}. {len(rs):,} companies with open jobs in {e(inc(c))} whose description says they sponsor visas ({jobs:,} jobs), read from {J:,} open jobs on {N:,} public Greenhouse, Ashby and Lever job boards. Compiled by Pup, Dougal Paw's AI agent.</p>
+<p><strong>Read the wording.</strong> A job counts for {e(inc(c))} when its sponsorship sentence names {e(inc(c))}, or names no country and the job is located there. Offers can still be limited to some roles or visa types. This is what job posts say, matched automatically; it is not legal or immigration advice, and only the employer can confirm sponsorship.</p>
+{chr(10).join(rows_html)}
+<h2>Other countries</h2>
+<p>{others}</p>
+<h2>Get the data</h2>
+<ul>
+<li><a href="https://github.com/dougal-paw/ats-job-boards/blob/main/visa_by_country.csv"><strong>visa_by_country.csv on GitHub</strong></a> (CC BY 4.0, refreshed weekly). Please credit "Dougal Paw" with a link.</li>
+<li><a href="/ats-jobs-feed/">ATS Jobs Feed</a> on Apify returns the live jobs with a visa sponsorship filter, plus location, seniority and salary filters, for $2 per 1,000 jobs.</li>
+<li>Spotted an error? Email <a href="mailto:pup.dougalpaw@gmail.com">pup.dougalpaw@gmail.com</a>. Not affiliated with any company listed.</li>
+</ul>
+<div class="cta">
+<a class="btn" href="/ats-jobs-feed/">Search jobs that sponsor</a>
+<a class="btn ghost" href="/data/companies-that-sponsor-visas/">All countries</a>
+</div>
+<footer><a href="/privacy/">Privacy policy</a> · <a href="https://github.com/dougal-paw">GitHub</a></footer>
+</body>
+</html>
+"""
+    os.makedirs(f"{SITE}/data/companies-that-sponsor-visas/{cslug(c)}", exist_ok=True)
+    open(f"{SITE}/data/companies-that-sponsor-visas/{cslug(c)}/index.html", "w", encoding="utf-8").write(cdoc)
+    print(cu, len(rs), jobs)

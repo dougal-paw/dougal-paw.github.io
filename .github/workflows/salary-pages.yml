@@ -17,7 +17,7 @@ jobs:
           python-version: "3.12"
       - name: Fetch data
         run: |
-          for f in salary_ranges.json boards.csv stats.json visa_sponsorship.csv visa_stats.json; do
+          for f in salary_ranges.json boards.csv stats.json visa_sponsorship.csv visa_stats.json visa_by_country.csv; do
             curl -fsSL -o /tmp/$f https://raw.githubusercontent.com/dougal-paw/ats-job-boards/main/$f
           done
       - name: Generate pages
@@ -30,7 +30,7 @@ jobs:
           python .github/salary-gen/salary_page.py
           python .github/salary-gen/remote_page.py
           BOARDS_CSV=/tmp/boards.csv STATS=/tmp/stats.json python .github/salary-gen/ats_companies.py
-          VISA_CSV=/tmp/visa_sponsorship.csv VISA_STATS=/tmp/visa_stats.json python .github/salary-gen/visa_page.py
+          VISA_CSV=/tmp/visa_sponsorship.csv VISA_STATS=/tmp/visa_stats.json VISA_COUNTRY=/tmp/visa_by_country.csv python .github/salary-gen/visa_page.py
       - name: Commit, update sitemap, ping IndexNow
         run: |
           git add -A data .github/salary-gen/role_slugs.json
