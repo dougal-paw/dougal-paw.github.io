@@ -17,8 +17,10 @@ for r in rows:
     for f in ("open_jobs", "jobs_offering_sponsorship", "jobs_ruling_out_sponsorship"): r[f] = int(r[f] or 0)
 e = html.escape
 ATSN = {"greenhouse": "Greenhouse", "ashby": "Ashby", "lever": "Lever", "lever-eu": "Lever"}
-def nm(r): return r["company_name"] or r["slug"]
-def label(r): return e(r["company_name"]) if r["company_name"] else f"<code>{e(r['slug'])}</code>"
+GENERIC = re.compile(r"^(referrals?( only)?|careers?|jobs|job board|internal|test)$", re.I)  # board titles that aren't company names
+def cname(r): return "" if GENERIC.match((r["company_name"] or "").strip()) else r["company_name"]
+def nm(r): return cname(r) or r["slug"]
+def label(r): return e(cname(r)) if cname(r) else f"<code>{e(r['slug'])}</code>"
 
 yes = sorted([r for r in rows if r["jobs_offering_sponsorship"] and not r["jobs_ruling_out_sponsorship"]],
              key=lambda r: (-r["jobs_offering_sponsorship"], nm(r).lower()))
