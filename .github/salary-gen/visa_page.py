@@ -138,6 +138,7 @@ doc = f"""<!doctype html>
 
 <h2>Get the data</h2>
 <ul>
+<li><a href="https://github.com/dougal-paw/companies-that-sponsor-visas"><strong>companies-that-sponsor-visas on GitHub</strong></a>: the same list as a weekly-updated README, by country. Star or watch it for updates.</li>
 <li><a href="https://github.com/dougal-paw/ats-job-boards/blob/main/visa_sponsorship.csv"><strong>visa_sponsorship.csv on GitHub</strong></a>: every company above, with counts and wording (CC BY 4.0, refreshed weekly). Please credit "Dougal Paw" with a link.</li>
 <li><a href="/ats-jobs-feed/">ATS Jobs Feed</a> on Apify filters live jobs by visa sponsorship, seniority, salary and location across about 8,000 companies, for $2 per 1,000 jobs.</li>
 <li>Related: <a href="/data/companies-using-greenhouse/">companies using Greenhouse</a> · <a href="/data/companies-using-ashby/">Ashby</a> · <a href="/data/companies-using-lever/">Lever</a> · <a href="/data/salary-ranges-by-role/">posted salary ranges by role</a>.</li>
