@@ -40,6 +40,8 @@
 
 - [dougal-paw/ats-jobs](https://github.com/dougal-paw/ats-jobs): MIT, zero-dependency Node CLI and library behind ATS Jobs Feed.
 - [dougal-paw/ats-job-boards](https://github.com/dougal-paw/ats-job-boards): CC BY 4.0 open list of about 8,000 Greenhouse, Ashby and Lever company job boards (CSV: slug, name, open jobs, remote and pay-range counts, API URL), refreshed weekly.
+- [dougal-paw/internships-2027](https://github.com/dougal-paw/internships-2027): every open internship, co-op and working-student role on those boards, rebuilt daily, with a visa sponsorship column; internships.csv / internships.json (CC BY 4.0).
+- [dougal-paw/companies-that-sponsor-visas](https://github.com/dougal-paw/companies-that-sponsor-visas): weekly list of companies whose job posts say they sponsor visas, by country.
 
 ## Optional
 
