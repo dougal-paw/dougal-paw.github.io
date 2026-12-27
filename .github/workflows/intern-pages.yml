@@ -1,0 +1,34 @@
+name: Refresh internship pages
+# Rebuilds /internships/ from internships.json in dougal-paw/internships-2027 (its scan runs daily from 05:15 UTC, ~50 min; schedules can lag hours).
+on:
+  schedule:
+    - cron: "30 13 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: site-push
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch data
+        run: curl -fsSL -o /tmp/internships.json https://raw.githubusercontent.com/dougal-paw/internships-2027/main/internships.json
+      - name: Generate pages
+        env:
+          SITE: ${{ github.workspace }}
+        run: python3 .github/salary-gen/intern_pages.py
+      - name: Commit, update sitemap, ping IndexNow
+        run: |
+          git add -A internships
+          git diff --cached --quiet && { echo "No changes"; exit 0; }
+          git diff --cached --name-only -- internships | sed -n 's#^\(internships/.*\)index.html$#https://dougalpaw.com/\1#p' > /tmp/urls.txt
+          python3 .github/salary-gen/sitemap_lastmod.py < /tmp/urls.txt
+          git add sitemap.xml
+          git config user.name "Pup (Dougal Paw bot)"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Daily internship refresh $(date -u +%F)"
+          git pull --rebase -q && git push
+          sleep 90
+          jq -Rn --arg k fa9a7c866bb2c01f8344e6b52e2ef3ad '{host:"dougalpaw.com",key:$k,keyLocation:("https://dougalpaw.com/"+$k+".txt"),urlList:[inputs]}' < /tmp/urls.txt \
+            | curl -s -o /dev/null -w "IndexNow %{http_code}\n" -H "Content-Type: application/json" -d @- https://api.indexnow.org/indexnow || true
