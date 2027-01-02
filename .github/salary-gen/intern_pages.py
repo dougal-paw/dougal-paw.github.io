@@ -100,6 +100,7 @@ def page(path, title, h1, desc, intro, body, faq, crumbs):
 <h2>Get the data</h2>
 <ul>
 <li><a href="{REPO}"><strong>internships-2027 on GitHub</strong></a>: the full list, rebuilt daily, by region, with <a href="{REPO}/blob/main/internships.csv">internships.csv</a> and JSON (CC BY 4.0). Star or watch it to follow new roles.</li>
+<li><a href="https://github.com/dougal-paw/europe-internships-2027"><strong>europe-internships-2027</strong></a>: just the UK and European roles, including Werkstudent, Praktikum and industrial placements, with a UK licensed-sponsor check.</li>
 <li>Need full job descriptions, pay ranges or your own filters? <a href="/ats-jobs-feed/">ATS Jobs Feed</a> on Apify searches every job on these boards, with seniority, salary and visa sponsorship filters, for $2 per 1,000 jobs.</li>
 <li>Related: <a href="/data/companies-that-sponsor-visas/">companies that sponsor visas</a> · <a href="/data/salary-ranges-by-role/">posted salary ranges by role</a>.</li>
 </ul>
